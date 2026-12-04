@@ -58,11 +58,12 @@ const skillGroups = [
 ];
 
 const builtWhysSteps = [
-  ['Araştırma ve yönetmenlik', 'Konu seçimi, kaynak kontrolü ve içerik yönünün belirlenmesi'],
-  ['Senaryo editörlüğü', 'Kısa format ritmine uygun metin, başlık ve kanca üretimi'],
-  ['Görsel ve ses üretimi', 'Lisanslı görseller, özgün diyagramlar, seslendirme ve altyazı'],
-  ['Kalite kontrol', 'Tekrar, özgünlük, süre, güvenlik ve platform kurallarının denetlenmesi'],
-  ['İnsan onayı ve yayın', 'Kontrol merkezinden revizyon, onay ve çoklu platform dağıtımı'],
+  ['Konu ve kaynak', 'Viral potansiyeli puanlanan konular; Wikipedia ve güvenilir kaynaklarla bilgi zemini'],
+  ['Senaryo ve bilgi kontrolü', 'LLM ile storyboard, ardından her cümlenin kaynaklarla ayrı bir editör modelince denetlenmesi'],
+  ['Kod ile çizilen animasyon', 'Her mekanizma için özgün vektör çizimler, kare kare render, seslendirme ve ses miksajı'],
+  ['Kalite ve puanlama', 'Açılış gücü, tempo, görsel uyum, özgünlük ve platform kuralları; 100 üzerinden puan'],
+  ['Onay, takvim ve yayın', 'Sahibi onaylar ya da yüksek puanlılar otomatik onaylanır; YouTube, Instagram ve Facebook’a takvimli yayın'],
+  ['Analitik geri bildirim', 'İzlenme verisiyle iyi konular öne çıkar; YouTube’dan kaldırılan video diğer platformlardan da silinir'],
 ];
 
 function TakoswareMark({ tone = 'light', className = '' }) {
@@ -230,13 +231,14 @@ function BuiltWhysCaseStudy() {
         <span className="project-index">03 · Otomasyon ürünü</span>
         <h3>BuiltWhys Shorts Factory</h3>
         <p className="case-lead">
-          Kısa format içerik üretimini fikirden insan onaylı yayına kadar yöneten, çok aşamalı bir
-          otomasyon ve kontrol merkezi.
+          Gündelik nesnelerin neden öyle tasarlandığını anlatan İngilizce YouTube Shorts videolarını
+          konudan yayına kadar kendi kendine üreten bir video fabrikası ve kontrol merkezi.
         </p>
         <p>
-          n8n ile farklı servisleri aynı akışta birleştiren sistemde her aşama ayrı bir uzman rolü
-          gibi çalışıyor. Üretim tamamen başıboş bırakılmıyor; kalite ve özgünlük kontrollerinden
-          geçen içerik ancak insan onayından sonra yayın kuyruğuna alınıyor.
+          Sunucuda Docker servisleri olarak çalışan Python stüdyo; senaryoyu yazar, bilgileri
+          kaynaklarla doğrular, mekanizmayı kodla çizip animasyona çevirir, seslendirir ve kaliteyi
+          puanlar. Türkçe kontrol merkezinde fabrikanın hangi istasyonda olduğu canlı görünür; video
+          başı ve aylık yapay zekâ bütçesi sınırlıdır, yayın takvimi kendiliğinden dolar.
         </p>
         <ol className="process-list">
           {builtWhysSteps.map(([title, text], index) => (
@@ -247,12 +249,15 @@ function BuiltWhysCaseStudy() {
           ))}
         </ol>
         <div className="tag-list" aria-label="BuiltWhys teknolojileri">
-          <span>n8n</span><span>Python</span><span>LLM</span><span>FFmpeg</span><span>Çoklu platform</span>
+          <span>Python</span><span>FastAPI</span><span>Claude API</span><span>FFmpeg</span><span>Docker</span><span>YouTube · Meta API</span>
         </div>
+        <a className="text-link" href="https://www.youtube.com/channel/UC_owbRSmCX1dtpXXN5VX3MQ" target="_blank" rel="noreferrer">
+          BuiltWhys kanalını izle <ArrowUpRight size={16} />
+        </a>
       </div>
       <div className="case-media builtwhys-media">
-        <img src="/assets/builtwhys-control.png" alt="BuiltWhys kontrol merkezi ana ekranı" />
-        <img src="/assets/builtwhys-review.png" alt="BuiltWhys içerik kalite ve onay ekranı" />
+        <img src="/assets/builtwhys-control.png" alt="BuiltWhys kontrol merkezi: canlı fabrika hattı ve üretim durumu" />
+        <img src="/assets/builtwhys-review.png" alt="BuiltWhys video havuzu: puanlanmış, onay bekleyen videolar" />
       </div>
     </article>
   );
