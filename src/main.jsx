@@ -7,6 +7,7 @@ import {
   BriefcaseBusiness,
   Code2,
   Database,
+  Gamepad2,
   Github,
   GraduationCap,
   Linkedin,
@@ -58,12 +59,18 @@ const skillGroups = [
 ];
 
 const builtWhysSteps = [
-  ['Konu ve kaynak', 'Viral potansiyeli puanlanan konular; Wikipedia ve güvenilir kaynaklarla bilgi zemini'],
-  ['Senaryo ve bilgi kontrolü', 'LLM ile storyboard, ardından her cümlenin kaynaklarla ayrı bir editör modelince denetlenmesi'],
-  ['Kod ile çizilen animasyon', 'Her mekanizma için özgün vektör çizimler, kare kare render, seslendirme ve ses miksajı'],
-  ['Kalite ve puanlama', 'Açılış gücü, tempo, görsel uyum, özgünlük ve platform kuralları; 100 üzerinden puan'],
-  ['Onay, takvim ve yayın', 'Sahibi onaylar ya da yüksek puanlılar otomatik onaylanır; YouTube, Instagram ve Facebook’a takvimli yayın'],
-  ['Analitik geri bildirim', 'İzlenme verisiyle iyi konular öne çıkar; YouTube’dan kaldırılan video diğer platformlardan da silinir'],
+  ['Konu ve kaynak', 'Kanalın gerçek YouTube verisine göre seçilen, viral potansiyeli puanlanan konular; tekrar eden konular kendiliğinden elenir'],
+  ['Senaryo ve bilgi kontrolü', 'LLM ile storyboard; her cümle Wikipedia ve güvenilir kaynaklarla ayrı bir editör modelince denetlenir, yanlışlar düzeltilir'],
+  ['Kod ile çizilen animasyon', 'Her mekanizma için özgün vektör çizim aileleri; sahibinin eklediği çizimler korumalı önizlemeden geçip üretime katılır'],
+  ['Kısa ve uzun format', 'Aynı hattan 30–45 saniyelik dikey Shorts ve 16:9 uzun videolar; kapak yazıları ve yakın planlar otomatik hazırlanır'],
+  ['Kalite, onay ve yayın', 'Açılış gücü, tempo, görsel uyum ve özgünlük 100 üzerinden puanlanır; onaylılar YouTube, Instagram ve Facebook’a takvimle gider'],
+  ['Analitik geri bildirim', 'İzlenme verisi konu seçimini besler; YouTube’dan kaldırılan video diğer platformlardan da silinir'],
+];
+
+const repairTownFacts = [
+  ['53 + 24', 'birim testi ve oyun içi otomatik test her sürümde'],
+  ['5 saat', 'oyun simülasyonuyla dengelenen ekonomi'],
+  ['∞ şehir', 'metropolden sonra uzmanlığı ve havası değişen bölgeler'],
 ];
 
 function TakoswareMark({ tone = 'light', className = '' }) {
@@ -189,6 +196,61 @@ function RoomoraCaseStudy() {
   );
 }
 
+function RepairTownCaseStudy() {
+  return (
+    <article className="case-study roomora-case repairtown-case" id="repair-town">
+      <div className="case-copy">
+        <div className="project-brand">
+          <img src="/assets/repairtown-mark.png" alt="Repair Town oyun simgesi" />
+          <div>
+            <span className="project-index">02 · Mobil oyun</span>
+            <h3>Repair Town</h3>
+          </div>
+        </div>
+        <p className="case-lead">
+          Küçük bir tamir atölyesini şehir şehir büyüyen bir tamir zincirine dönüştürdüğün, tek elle
+          dikey oynanan bir işletme oyunu.
+        </p>
+        <p>
+          Müşteriler bozuk blenderlarını, telefonlarını, bilgisayarlarını ve bisikletlerini getirir;
+          oyuncu doğru anda dokunarak tamiri hızlandırır, kazancıyla tezgâh kurar, ustalarını eğitir ve
+          yeni dükkânlar açar. Metropolden sonra her bölgenin kendi uzmanlığı ve havası var, böylece
+          her şehirde en iyi strateji değişir.
+        </p>
+        <p>
+          Unity 6 ve C# ile uçtan uca geliştirdim: ekonomi ve oturum simülatörü, müşteri ve kuyruk
+          akışı, vardiyalar ve yan oyunlar, şehir ilerlemesi, kayıt sistemi, ödüllü reklam ve uygulama
+          içi satın alma. iOS derlemesi Mac gerektirmeden GitHub Actions üzerinde imzalanıp
+          TestFlight’a gidiyor.
+        </p>
+        <ul className="fact-list" aria-label="Repair Town kısa bilgiler">
+          {repairTownFacts.map(([value, label]) => (
+            <li key={value}><strong>{value}</strong><span>{label}</span></li>
+          ))}
+        </ul>
+        <p className="project-credit"><TakoswareMark /> Bir Takosware oyunu · Tarık Çetintürk</p>
+        <div className="tag-list" aria-label="Repair Town teknolojileri">
+          <span>Unity 6</span><span>C#</span><span>URP</span><span>GitHub Actions</span><span>AdMob</span><span>IAP</span>
+        </div>
+        <p className="status-note"><Gamepad2 size={17} aria-hidden="true" /> TestFlight’ta; App Store ve Google Play yayını hazırlanıyor.</p>
+        <a className="text-link" href="/repairtown">
+          Oyunun sayfasını aç <ArrowUpRight size={17} />
+        </a>
+      </div>
+
+      <div className="roomora-showcase" aria-label="Repair Town oyunundan ekranlar">
+        <div className="showcase-heading"><span>Atölyeden şehre</span><span>Oyun içi</span></div>
+        <div className="phone-gallery">
+          <figure className="phone-shot"><img src="/assets/repairtown-workshop.jpg" alt="Repair Town: müşterilerle dolu ev aletleri atölyesi" loading="lazy" /></figure>
+          <figure className="phone-shot"><img src="/assets/repairtown-town.jpg" alt="Repair Town: telefon servisi ve şehir görünümü" loading="lazy" /></figure>
+          <figure className="phone-shot"><img src="/assets/repairtown-wheel.jpg" alt="Repair Town: Usta Çarkı yan oyunu" loading="lazy" /></figure>
+        </div>
+        <p className="showcase-note">Oyunun kendi motorundan alınmış ekranlar.</p>
+      </div>
+    </article>
+  );
+}
+
 function GezentiCaseStudy() {
   return (
     <article className="case-study gezenti-case">
@@ -201,7 +263,7 @@ function GezentiCaseStudy() {
         </figure>
       </div>
       <div className="case-copy">
-        <span className="project-index">02 · TÜBİTAK ekip projesi</span>
+        <span className="project-index">03 · TÜBİTAK ekip projesi</span>
         <h3>Gezzenti</h3>
         <p className="case-lead">
           Kullanıcının ilgi alanı, konumu ve bütçesine göre keşfedilecek yerleri bir araya getiren
@@ -228,17 +290,18 @@ function BuiltWhysCaseStudy() {
   return (
     <article className="case-study builtwhys-case">
       <div className="case-copy">
-        <span className="project-index">03 · Otomasyon ürünü</span>
+        <span className="project-index">04 · Otomasyon ürünü</span>
         <h3>BuiltWhys Shorts Factory</h3>
         <p className="case-lead">
-          Gündelik nesnelerin neden öyle tasarlandığını anlatan İngilizce YouTube Shorts videolarını
-          konudan yayına kadar kendi kendine üreten bir video fabrikası ve kontrol merkezi.
+          Gündelik nesnelerin neden öyle tasarlandığını anlatan İngilizce YouTube Shorts ve uzun
+          videoları konudan yayına kadar kendi kendine üreten bir video fabrikası ve kontrol merkezi.
         </p>
         <p>
           Sunucuda Docker servisleri olarak çalışan Python stüdyo; senaryoyu yazar, bilgileri
           kaynaklarla doğrular, mekanizmayı kodla çizip animasyona çevirir, seslendirir ve kaliteyi
-          puanlar. Türkçe kontrol merkezinde fabrikanın hangi istasyonda olduğu canlı görünür; video
-          başı ve aylık yapay zekâ bütçesi sınırlıdır, yayın takvimi kendiliğinden dolar.
+          puanlar. Türkçe kontrol merkezinde fabrikanın hangi istasyonda olduğu canlı görünür; tek
+          tuşla onaylanan videolar takvime girer. Sahibi haftada bir konu ve çizim listesini panele
+          yapıştırır, gerisini fabrika yapar. Video başı ve aylık yapay zekâ bütçesi sınırlıdır.
         </p>
         <ol className="process-list">
           {builtWhysSteps.map(([title, text], index) => (
@@ -381,8 +444,8 @@ function App() {
                 <span className="entry-date">Bağımsız ürünler</span>
                 <h3 className="with-mark"><TakoswareMark tone="dark" /> Takosware</h3>
                 <p>
-                  Roomora ve BuiltWhys gibi ürünlerde fikir, tasarım, backend, mobil istemci,
-                  sunucu, dağıtım ve ürün kararlarını uçtan uca yönetiyorum.
+                  Roomora, Repair Town ve BuiltWhys gibi ürünlerde fikir, tasarım, backend, mobil
+                  istemci, oyun geliştirme, sunucu, dağıtım ve ürün kararlarını uçtan uca yönetiyorum.
                 </p>
               </div>
             </article>
@@ -429,6 +492,7 @@ function App() {
           </div>
           <div className="case-list">
             <RoomoraCaseStudy />
+            <RepairTownCaseStudy />
             <GezentiCaseStudy />
             <BuiltWhysCaseStudy />
           </div>
@@ -480,7 +544,7 @@ const schemaData = {
     { '@type': 'CollegeOrUniversity', name: 'Doğu Akdeniz Üniversitesi' },
     { '@type': 'CollegeOrUniversity', name: 'Trakya Üniversitesi' },
   ],
-  knowsAbout: ['C#', '.NET', 'SQL Server', 'JWT', 'Docker', 'React Native', 'Backend Development'],
+  knowsAbout: ['C#', '.NET', 'SQL Server', 'JWT', 'Docker', 'React Native', 'Unity', 'Game Development', 'Backend Development'],
 };
 
 const schema = document.createElement('script');
