@@ -1,49 +1,40 @@
 # Takosware Web
 
-Tarık Çetintürk'ün portföy sitesi. Roomora, Gezzenti ve BuiltWhys çalışmalarını;
-.NET backend deneyimini ve iletişim bağlantılarını tek sayfada toplar.
+Tarık Çetintürk'ün portföyü ve Takosware ürün sayfaları. Portföy, .NET backend deneyiminin yanında Roomora, Gezzenti, BuiltWhys Shorts Factory ve Repair Town çalışmalarını gösterir.
 
-Canlı adres: [takosware.com/tarikcetinturk](https://takosware.com/tarikcetinturk)
+[Portföy](https://takosware.com/tarikcetinturk) · [Repair Town](https://takosware.com/repairtown/)
 
-## İçerik
-
-- Roomora için ev ve gezi senaryoları, Android uygulamasından alınmış örnek veri ekranları ve iki mağazaya giden QR kodlar
-- Kamyoon'un kamuya açık ürün ve Arkas Lojistik referans bilgilerine dayanan deneyim özeti
-- Mobil menü, klavye ile kapatma ve dar ekranlarda yatay taşma kontrolleri
-
-Örnek Roomora ekranlarındaki isimler ve tutarlar kurgusaldır. Görseller uygulamanın
-Android sürümünden alınmıştır; iPhone ekran görüntüsü olarak sunulmaz.
-
-## Yapı
+## Sitenin yapısı
 
 ```mermaid
 flowchart LR
-    A[React portföy] --> B[Vite build]
-    B --> C[Nginx container]
-    C --> D[Caddy reverse proxy]
-    D --> E[takosware.com/tarikcetinturk]
+    React["React portföyü"] --> Build["Vite build"]
+    Static["Statik ürün sayfaları ve görseller"] --> Build
+    Build --> Nginx["Nginx konteyneri"]
+    Browser["Tarayıcı"] --> Caddy["Caddy reverse proxy"]
+    Caddy --> Nginx
 ```
 
-Site statik bir React uygulamasıdır; kullanıcı verisi veya Roomora API bağlantısı içermez.
+[`src/main.jsx`](src/main.jsx) portföyü, [`public/repairtown/`](public/repairtown/) oyunun tanıtım, destek ve gizlilik sayfalarını içerir. Nginx ayrıca mobil uygulamanın sürüm kontrolü için [`/roomora-version.json`](public/roomora-version.json) dosyasını önbelleğe alınmadan sunar.
 
-## Çalıştırma
+## Yerel geliştirme
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-## Doğrulama
+Playwright kontrolleri masaüstü ve mobil görünümde portföyü, görselleri, mobil menüyü ve Repair Town sayfalarını açar.
 
 ```bash
+npx playwright install chromium
 npm run build
 npm test
 ```
 
-## Production
+## Yayın
 
-Container yerelde yalnızca `127.0.0.1:8092` portunu dinler. Sunucunun Caddy katmanı
-`takosware.com` isteğini bu porta yönlendirir.
+[`Dockerfile`](Dockerfile) Vite çıktısını oluşturup Nginx imajına kopyalar. [`docker-compose.production.yml`](docker-compose.production.yml) ve [Caddy yapılandırması](deploy/Caddyfile.takosware) aynı Docker ağı üzerinden konteyneri yayına alır.
 
 ```bash
 docker compose -f docker-compose.production.yml up -d --build
