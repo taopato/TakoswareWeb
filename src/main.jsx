@@ -286,6 +286,13 @@ function GezentiCaseStudy() {
   );
 }
 
+const builtWhysShorts = [
+  ['builtwhys-short-airbag.jpg', 'Shorts karesi: hava yastığının çarpışma sensörü'],
+  ['builtwhys-short-tablesaw.jpg', 'Shorts karesi: masa testeresi parmağa değince sigorta atar'],
+  ['builtwhys-short-microwave.jpg', 'Shorts karesi: mikrodalga fırının 2,45 GHz frekansı'],
+  ['builtwhys-short-door.jpg', 'Shorts karesi: acil durumda katlanan döner kapı'],
+];
+
 function BuiltWhysCaseStudy() {
   return (
     <article className="case-study builtwhys-case">
@@ -322,6 +329,22 @@ function BuiltWhysCaseStudy() {
         <img src="/assets/builtwhys-control.png" alt="BuiltWhys kontrol merkezi: canlı fabrika hattı ve üretim durumu" />
         <img src="/assets/builtwhys-review.png" alt="BuiltWhys video havuzu: puanlanmış, onay bekleyen videolar" />
       </div>
+      <figure className="builtwhys-reel" aria-label="BuiltWhys fabrikasından çıkan videolardan kareler">
+        <figcaption>
+          <strong>Fabrikadan çıkan videolar</strong>
+          <span>Her sahne kodla çizilir ve canlandırılır; aynı konu hem dikey Shorts hem 16:9 uzun video olur.</span>
+        </figcaption>
+        <div className="reel-shorts">
+          <span className="reel-label">Shorts · 9:16</span>
+          {builtWhysShorts.map(([file, alt]) => (
+            <img key={file} src={`/assets/${file}`} alt={alt} width="432" height="768" loading="lazy" />
+          ))}
+        </div>
+        <div className="reel-long">
+          <span className="reel-label">Uzun video · 16:9</span>
+          <img src="/assets/builtwhys-long-engine.jpg" alt="Uzun video karesi: dört zamanlı motorda güç zamanı, sahne 02/06" width="1280" height="720" loading="lazy" />
+        </div>
+      </figure>
     </article>
   );
 }
