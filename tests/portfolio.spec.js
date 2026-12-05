@@ -11,6 +11,8 @@ test('portfolio renders key content without horizontal overflow', async ({ page 
   await expect(page.getByRole('link', { name: 'Google Play', exact: true })).toHaveAttribute('href', /com\.taopato\.roomora/);
   await expect(page.getByRole('heading', { name: 'Gezzenti' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'BuiltWhys Shorts Factory' })).toBeVisible();
+  await expect(page.getByText('Fabrikadan çıkan videolar')).toBeVisible();
+  await expect(page.getByText('Shorts · 9:16')).toBeVisible();
   await expect(page.getByText('Doğu Akdeniz Üniversitesi')).toBeVisible();
 
   const overflow = await page.evaluate(
