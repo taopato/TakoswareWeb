@@ -321,6 +321,13 @@ h1, h2, h3, p, figure { margin-top: 0; }
 .phone-shot img { width: 100%; height: auto; }
 .phone-shot::after { content: 'TAKOSWARE'; position: absolute; right: 10px; bottom: 12px; color: var(--ink); font-size: 9px; font-weight: 800; opacity: .25; pointer-events: none; }
 .showcase-note { margin: 17px 0 0; color: #91a8b7; font-size: 12px; line-height: 1.5; }
+.repairtown-case .project-brand img { padding: 0; background: transparent; border-radius: 16px; }
+.fact-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 26px 0 6px; padding: 0; list-style: none; }
+.fact-list li { padding: 14px 12px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 6px; }
+.fact-list strong { display: block; margin-bottom: 4px; color: #fff; font-size: 20px; }
+.fact-list span { display: block; color: #aebfcc; font-size: 12px; line-height: 1.45; }
+.status-note { display: flex; align-items: center; gap: 8px; margin: 0 0 18px; color: #dce9ef !important; font-size: 14px !important; font-weight: 700; }
+@media (max-width: 520px) { .fact-list { grid-template-columns: 1fr; } }
 .experience-link { display: inline-flex; align-items: center; gap: 5px; margin-top: 15px; color: var(--blue); font-size: 14px; font-weight: 800; text-decoration: none; }
 .experience-link:hover { text-decoration: underline; }
 .gezenti-case { grid-template-columns: minmax(0, 1.08fr) minmax(360px, .92fr); }
