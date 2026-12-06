@@ -7,6 +7,7 @@ import {
   BriefcaseBusiness,
   Code2,
   Database,
+  FileText,
   Gamepad2,
   Github,
   GraduationCap,
@@ -28,6 +29,7 @@ const profileLinks = {
   linkedin: 'https://www.linkedin.com/in/tarik-cetint%C3%BCrk/',
   github: 'https://github.com/taopato',
   mail: 'mailto:destek@takosware.com',
+  cv: '/cv/tarik-cetinturk-cv.pdf',
 };
 
 const roomoraLinks = {
@@ -370,6 +372,7 @@ function App() {
                   Projeleri incele <ArrowDown size={18} />
                 </a>
                 <SocialLink href={profileLinks.linkedin} icon={Linkedin}>LinkedIn</SocialLink>
+                <SocialLink href={profileLinks.cv} icon={FileText}>CV'yi indir</SocialLink>
               </div>
               <div className="hero-facts" aria-label="Kısa bilgiler">
                 <span><BriefcaseBusiness size={17} /> Backend Developer</span>
@@ -445,8 +448,8 @@ function App() {
           <div className="journey-grid">
             <article className="journey-column">
               <div className="journey-label"><BriefcaseBusiness size={18} /> Profesyonel deneyim</div>
-              <div className="journey-entry current">
-                <span className="entry-date">Güncel</span>
+              <div className="journey-entry">
+                <span className="entry-date">2024 – 2026</span>
                 <h3>Backend Developer · Kamyoon</h3>
                 <p className="entry-subtitle">Nakliye yönetim sistemi (TMS)</p>
                 <p>
@@ -457,7 +460,7 @@ function App() {
                 </p>
                 <p>
                   Bu ortamda C#/.NET servisleri, SQL veri akışları, arka plan işleri, loglama ve
-                  dağıtım süreçleri üzerinde çalışıyorum. Farklı ekiplerin aynı veriye güvenmesi
+                  dağıtım süreçleri üzerinde çalıştım. Farklı ekiplerin aynı veriye güvenmesi
                   gereken bir üründe doğruluk, izlenebilirlik ve bakım kolaylığı benim için günlük
                   mühendislik kararları. İç operasyon ayrıntılarını paylaşmıyorum.
                 </p>
@@ -538,6 +541,10 @@ function App() {
             <a className="contact-row" href={profileLinks.linkedin} target="_blank" rel="noreferrer">
               <span><Linkedin size={20} /><strong>LinkedIn</strong></span>
               <span>Tarık Çetintürk <ArrowUpRight size={18} /></span>
+            </a>
+            <a className="contact-row" href={profileLinks.cv} target="_blank" rel="noreferrer">
+              <span><FileText size={20} /><strong>CV</strong></span>
+              <span>PDF olarak indir <ArrowUpRight size={18} /></span>
             </a>
             <a className="contact-row" href={profileLinks.github} target="_blank" rel="noreferrer">
               <span><Github size={20} /><strong>GitHub</strong></span>
