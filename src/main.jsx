@@ -364,8 +364,8 @@ function App() {
               <p className="hero-intro">
                 Yazılımı yalnızca çalışan kod olarak görmüyorum. Bir fikrin veri modelinden
                 ekrandaki son dokunuşuna, yayından sonraki bakımına kadar bütün yolculuğuyla
-                ilgileniyorum. Gündüz kurumsal .NET sistemlerinde, kendi zamanımda Takosware
-                ürünlerinde aynı merakla çalışıyorum.
+                ilgileniyorum. Kurumsal .NET sistemlerinde de kendi Takosware ürünlerimde de
+                aynı merakla çalışıyorum.
               </p>
               <div className="hero-actions">
                 <a className="button-link primary" href="#projeler">
@@ -402,8 +402,8 @@ function App() {
                 operasyon ve kullanıcıya ulaşan son deneyimle birlikte ele alıyorum.
               </p>
               <p>
-                Profesyonel olarak kurumsal backend sistemleri üzerinde çalışırken Takosware çatısı
-                altında kendi ürünlerimi geliştiriyorum. Ekip içinde açık iletişime, ölçülebilir
+                Profesyonel olarak kurumsal lojistik backend sistemleri geliştirdim; Takosware çatısı
+                altında da kendi ürünlerimi geliştiriyorum. Ekip içinde açık iletişime, ölçülebilir
                 ilerlemeye ve üretim ortamında sürdürülebilecek çözümlere önem veriyorum.
               </p>
               <p>
@@ -450,8 +450,8 @@ function App() {
               <div className="journey-label"><BriefcaseBusiness size={18} /> Profesyonel deneyim</div>
               <div className="journey-entry">
                 <span className="entry-date">2024 – 2026</span>
-                <h3>Backend Developer · Kamyoon</h3>
-                <p className="entry-subtitle">Nakliye yönetim sistemi (TMS)</p>
+                <h3>Backend Developer · Ege Yurt Grup — Kamyoon</h3>
+                <p className="entry-subtitle">Nakliye yönetim sistemi (TMS) · Stajyer olarak başladım, Kamyoon SaaS ve AL Kamyoon backend'inin sorumlusu oldum</p>
                 <p>
                   Kamyoon, taşıma talebinden araç ve sefer planlamasına; saha evrakından navlun
                   mutabakatı ve faturaya kadar lojistik operasyonlarını tek akışta buluşturan bir
@@ -459,8 +459,10 @@ function App() {
                   referansları arasında yer alıyor.
                 </p>
                 <p>
-                  Bu ortamda C#/.NET servisleri, SQL veri akışları, arka plan işleri, loglama ve
-                  dağıtım süreçleri üzerinde çalıştım. Farklı ekiplerin aynı veriye güvenmesi
+                  Çok kiracılı (multi-tenant) Kamyoon SaaS'ta ve Arkas Lojistik'e özel AL Kamyoon
+                  kurulumunda C#/.NET servisleri, finans akışları (navlun, mutabakat, faturalama),
+                  entegrasyonlar, SQL veri akışları, arka plan işleri, loglama ve dağıtım süreçleri
+                  üzerinde çalıştım. Farklı ekiplerin aynı veriye güvenmesi
                   gereken bir üründe doğruluk, izlenebilirlik ve bakım kolaylığı benim için günlük
                   mühendislik kararları. İç operasyon ayrıntılarını paylaşmıyorum.
                 </p>
