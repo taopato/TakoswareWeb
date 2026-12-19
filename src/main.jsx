@@ -138,6 +138,65 @@ function SocialLink({ href, icon: Icon, children, className = '' }) {
   );
 }
 
+const makasioFacts = [
+  ['2 dk', 'işletme kaydı; ilk ay ücretsiz, kart bilgisi yok'],
+  ['0 indirme', 'müşteri randevuyu bağlantıdan alır, SMS ile doğrular'],
+  ['3 ekran', 'web paneli, iPhone ve Android aynı API ile çalışır'],
+];
+
+function MakasioCaseStudy() {
+  return (
+    <article className="case-study roomora-case repairtown-case" id="makasio">
+      <div className="case-copy">
+        <div className="project-brand">
+          <img src="/assets/makasio-mark.png" alt="Makasio uygulama simgesi" />
+          <div>
+            <span className="project-index">01 · Web ve mobil ürün</span>
+            <h3>Makasio</h3>
+          </div>
+        </div>
+        <p className="case-lead">
+          Berber ve kuaförlerin randevu defterini, takvimini, müşteri listesini ve kasasını tek yerde
+          toplayan randevu uygulaması.
+        </p>
+        <p>
+          Müşteri yakındaki salonları görür, hizmeti ve boş saati seçip randevusunu kendisi alır.
+          İşletme sahibi gelen müşteriyi iki dokunuşla sıraya ya da koltuğa alır, her çalışan kendi
+          takvimini görür, günlük ciro ve giderler yalnızca patronun ekranında durur. Mola, izin ve
+          QR afişi de aynı panelden yönetilir.
+        </p>
+        <p>
+          .NET 10 API, SQL Server ve Redis üzerinde çok kiracılı bir altyapı kurdum; web paneli
+          Next.js, mobil uygulama Expo ile geliştirildi. Makasio makasio.com’da canlıda, App Store ve
+          Google Play yayını hazırlanıyor.
+        </p>
+        <ul className="fact-list" aria-label="Makasio kısa bilgiler">
+          {makasioFacts.map(([value, label]) => (
+            <li key={value}><strong>{value}</strong><span>{label}</span></li>
+          ))}
+        </ul>
+        <p className="project-credit"><TakoswareMark /> Bir Takosware ürünü · Tarık Çetintürk</p>
+        <div className="tag-list" aria-label="Makasio teknolojileri">
+          <span>.NET 10</span><span>SQL Server</span><span>Redis</span><span>Next.js</span><span>Expo</span><span>Docker</span>
+        </div>
+        <a className="text-link" href="https://makasio.com" target="_blank" rel="noreferrer">
+          makasio.com’u aç <ArrowUpRight size={17} />
+        </a>
+      </div>
+
+      <div className="roomora-showcase" aria-label="Makasio uygulamasından ekranlar">
+        <div className="showcase-heading"><span>Müşteri ve işletme</span><span>Mobil</span></div>
+        <div className="phone-gallery">
+          <figure className="phone-shot"><img src="/assets/makasio-isletmeler.jpg" alt="Makasio: yakındaki berber ve kuaförler listesi" loading="lazy" /></figure>
+          <figure className="phone-shot"><img src="/assets/makasio-isletme.jpg" alt="Makasio: işletme sayfası, hizmetler ve fiyatlar" loading="lazy" /></figure>
+          <figure className="phone-shot"><img src="/assets/makasio-panel.jpg" alt="Makasio: işletmenin günlük takvimi" loading="lazy" /></figure>
+        </div>
+        <p className="showcase-note">Uygulamadan alınmış ekranlar. İşletme ve müşteri bilgileri örnektir.</p>
+      </div>
+    </article>
+  );
+}
+
 function RoomoraCaseStudy() {
   return (
     <article className="case-study roomora-case">
@@ -145,7 +204,7 @@ function RoomoraCaseStudy() {
         <div className="project-brand">
           <img src="/assets/roomora-mark.png" alt="Roomora logosu" />
           <div>
-            <span className="project-index">01 · Mobil ürün</span>
+            <span className="project-index">02 · Mobil ürün</span>
             <h3>Roomora</h3>
           </div>
         </div>
@@ -205,7 +264,7 @@ function RepairTownCaseStudy() {
         <div className="project-brand">
           <img src="/assets/repairtown-mark.png" alt="Repair Town oyun simgesi" />
           <div>
-            <span className="project-index">02 · Mobil oyun</span>
+            <span className="project-index">03 · Mobil oyun</span>
             <h3>Repair Town</h3>
           </div>
         </div>
@@ -253,6 +312,63 @@ function RepairTownCaseStudy() {
   );
 }
 
+const dragonKebabFacts = [
+  ['5 bölge', 'Orman, Buz, Ateş, Çöl ve Ejder Dağı; her birinin kendi mutfağı'],
+  ['58', 'otomatik test ve her bölgede uzun otomatik oyun koşusu'],
+  ['2 dil', 'Türkçe ve İngilizce, aynı yapıdan'],
+];
+
+function DragonKebabCaseStudy() {
+  return (
+    <article className="case-study roomora-case repairtown-case" id="ejderha-kebapcisi">
+      <div className="case-copy">
+        <div className="project-brand">
+          <img src="/assets/dragonkebab-mark.png" alt="Ejderha Kebapçısı oyun simgesi" />
+          <div>
+            <span className="project-index">04 · Mobil oyun</span>
+            <h3>Ejderha Kebapçısı</h3>
+          </div>
+        </div>
+        <p className="case-lead">
+          Bir dağ köyünde kebapçı açıp ejderha avladığın, köyünü ejderha sürülerine karşı savunduğun
+          bir idle arcade oyunu. Mağazadaki adı Dragon Kebab Tycoon.
+        </p>
+        <p>
+          Oyuncu ormana girip küçük ejderhaları yener, düşen eti sırtına yığar, ocakta şişe çevirir
+          ve sıradaki şövalyelere satar. Kazancıyla aşçı, kasiyer, okçu kulesi, sur ve kışla açar.
+          Belirli aralıklarla köye saldırı gelir; savunmada düşen ejderhalar da et bıraktığı için
+          savunma aynı zamanda üretimdir. Köy büyüdükçe yeni bölgeler ve tarifler açılır.
+        </p>
+        <p>
+          Unity 6 ve C# ile geliştirdim: taşıma ve istasyon sistemi, işçi yapay zekâsı, dalga ve
+          bölge ilerlemesi, kayıt yedeği, çevrimdışı kazanç ve ödüllü reklam. iOS derlemesi GitHub
+          Actions üzerinde imzalanıp TestFlight’a gidiyor.
+        </p>
+        <ul className="fact-list" aria-label="Ejderha Kebapçısı kısa bilgiler">
+          {dragonKebabFacts.map(([value, label]) => (
+            <li key={value}><strong>{value}</strong><span>{label}</span></li>
+          ))}
+        </ul>
+        <p className="project-credit"><TakoswareMark /> Bir Takosware oyunu · Tarık Çetintürk</p>
+        <div className="tag-list" aria-label="Ejderha Kebapçısı teknolojileri">
+          <span>Unity 6</span><span>C#</span><span>URP</span><span>GitHub Actions</span><span>AdMob</span>
+        </div>
+        <p className="status-note"><Gamepad2 size={17} aria-hidden="true" /> TestFlight’ta; App Store ve Google Play yayını hazırlanıyor.</p>
+      </div>
+
+      <div className="roomora-showcase" aria-label="Ejderha Kebapçısı oyunundan ekranlar">
+        <div className="showcase-heading"><span>Köyden ejder dağına</span><span>Oyun içi</span></div>
+        <div className="phone-gallery">
+          <figure className="phone-shot"><img src="/assets/dragonkebab-village.jpg" alt="Ejderha Kebapçısı: orman köyünde kebapçı ve müşteriler" loading="lazy" /></figure>
+          <figure className="phone-shot"><img src="/assets/dragonkebab-king.jpg" alt="Ejderha Kebapçısı: Ejder Kral'a karşı savunma" loading="lazy" /></figure>
+          <figure className="phone-shot"><img src="/assets/dragonkebab-ice.jpg" alt="Ejderha Kebapçısı: Buz bölgesindeki köy" loading="lazy" /></figure>
+        </div>
+        <p className="showcase-note">Oyunun kendi motorundan alınmış ekranlar.</p>
+      </div>
+    </article>
+  );
+}
+
 function GezentiCaseStudy() {
   return (
     <article className="case-study gezenti-case">
@@ -265,7 +381,7 @@ function GezentiCaseStudy() {
         </figure>
       </div>
       <div className="case-copy">
-        <span className="project-index">03 · TÜBİTAK ekip projesi</span>
+        <span className="project-index">05 · TÜBİTAK ekip projesi</span>
         <h3>Gezzenti</h3>
         <p className="case-lead">
           Kullanıcının ilgi alanı, konumu ve bütçesine göre keşfedilecek yerleri bir araya getiren
@@ -299,7 +415,7 @@ function BuiltWhysCaseStudy() {
   return (
     <article className="case-study builtwhys-case">
       <div className="case-copy">
-        <span className="project-index">04 · Otomasyon ürünü</span>
+        <span className="project-index">06 · Otomasyon ürünü</span>
         <h3>BuiltWhys Shorts Factory</h3>
         <p className="case-lead">
           Gündelik nesnelerin neden öyle tasarlandığını anlatan İngilizce YouTube Shorts ve uzun
@@ -409,7 +525,7 @@ function App() {
               <p>
                 Benim için iyi mühendislik, yalnızca çalışan bir API teslim etmek değil. Bir kullanıcı
                 hatayı bildirdiğinde nedenini bulabilmek, veriyi güvenle korumak ve ürünü ilk sürümden
-                sonraki aylarda da geliştirebilmektir. .NET tarafındaki işimle Roomora gibi kendi
+                sonraki aylarda da geliştirebilmektir. .NET tarafındaki işimle Makasio ve Roomora gibi kendi
                 ürünlerimde bu yaklaşımı aynı ciddiyetle uyguluyorum.
               </p>
             </div>
@@ -472,7 +588,7 @@ function App() {
                 <span className="entry-date">Bağımsız ürünler</span>
                 <h3 className="with-mark"><TakoswareMark tone="dark" /> Takosware</h3>
                 <p>
-                  Roomora, Repair Town ve BuiltWhys gibi ürünlerde fikir, tasarım, backend, mobil
+                  Makasio, Roomora, Repair Town, Ejderha Kebapçısı ve BuiltWhys gibi ürünlerde fikir, tasarım, backend, mobil
                   istemci, oyun geliştirme, sunucu, dağıtım ve ürün kararlarını uçtan uca yönetiyorum.
                 </p>
               </div>
@@ -519,8 +635,10 @@ function App() {
             </div>
           </div>
           <div className="case-list">
+            <MakasioCaseStudy />
             <RoomoraCaseStudy />
             <RepairTownCaseStudy />
+            <DragonKebabCaseStudy />
             <GezentiCaseStudy />
             <BuiltWhysCaseStudy />
           </div>
