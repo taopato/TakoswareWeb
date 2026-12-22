@@ -1,0 +1,17 @@
+# Takosware
+
+> Takosware is the independent software brand of Tarık Çetintürk, a mid-level .NET backend and React Native developer based in Istanbul, Turkey.
+
+Contact: destek@takosware.com
+
+## Pages
+
+- [Portfolio (Turkish)](https://takosware.com/): experience, services and case studies
+- [Profile (English)](https://takosware.com/en/): services, products and contact
+- [CV (PDF)](https://takosware.com/cv/tarik-cetinturk-cv.pdf)
+
+## Products
+
+- [Makasio](https://makasio.com): booking app for barbers and hair salons
+- [Roomora](https://apps.apple.com/app/id6800784560): shared expense app for homes and trips
+- [Repair Town](https://takosware.com/repairtown/): mobile business game
