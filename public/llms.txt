@@ -1,6 +1,6 @@
 # Takosware
 
-> Takosware is the independent software brand of Tarık Çetintürk, a mid-level .NET backend and React Native developer based in Istanbul, Turkey.
+> Takosware is the independent software brand of Tarık Çetintürk, a mid-level .NET backend and React Native developer based in Edremit, Balıkesir, Turkey.
 
 Contact: destek@takosware.com
 

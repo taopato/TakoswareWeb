@@ -497,7 +497,7 @@ export function App() {
             </div>
             <figure className="hero-portrait">
               <img src="/assets/tarik-cetinturk.jpg" alt="Tarık Çetintürk portresi" />
-              <figcaption>İstanbul · Türkiye</figcaption>
+              <figcaption>Edremit, Balıkesir</figcaption>
             </figure>
           </div>
           <a className="scroll-cue" href="#hakkimda" aria-label="Hakkımda bölümüne git">

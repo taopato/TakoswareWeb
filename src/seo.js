@@ -22,7 +22,7 @@ export const services = [
 export const answers = [
   {
     question: 'Tarık Çetintürk kimdir?',
-    answer: 'Tarık Çetintürk, İstanbul’da yaşayan .NET backend ve mobil uygulama geliştiricisi, Takosware’in kurucusudur. 2024–2026 arasında lojistik platformu Kamyoon’un backend’inde çalıştı; Makasio, Roomora ve Repair Town gibi kendi ürünlerini geliştiriyor.',
+    answer: 'Tarık Çetintürk, Edremit, Balıkesir’de yaşayan .NET backend ve mobil uygulama geliştiricisi, Takosware’in kurucusudur. 2024–2026 arasında lojistik platformu Kamyoon’un backend’inde çalıştı; Makasio, Roomora ve Repair Town gibi kendi ürünlerini geliştiriyor.',
   },
   {
     question: 'Takosware nedir?',
@@ -39,9 +39,9 @@ export const answers = [
 ];
 
 export const en = {
-  title: 'Tarık Çetintürk | .NET Backend & Mobile App Developer in Istanbul',
-  description: 'Mid-level .NET backend and React Native developer in Istanbul, Turkey. Founder of Takosware; builder of Makasio, Roomora and Repair Town.',
-  heading: 'Tarık Çetintürk, .NET backend and mobile app developer in Istanbul',
+  title: 'Tarık Çetintürk | .NET Backend & Mobile App Developer in Turkey',
+  description: 'Mid-level .NET backend and React Native developer in Edremit, Balıkesir, Turkey. Founder of Takosware; builder of Makasio, Roomora and Repair Town.',
+  heading: 'Tarık Çetintürk, .NET backend and mobile app developer in Edremit, Turkey',
   lead: 'I am a mid-level backend developer working with C#, .NET and SQL Server, and the founder of Takosware. From 2024 to 2026 I worked on the backend of Kamyoon, a transport management platform. I also design, build and run my own products, from the database to the app stores.',
   services: [
     ['.NET backend and APIs', 'ASP.NET Core REST APIs, multi-tenant SaaS, SQL Server and PostgreSQL data models, JWT authorization, background jobs, Docker deployment.'],
@@ -67,7 +67,7 @@ const person = {
   url: `${SITE}/`,
   image: `${SITE}/assets/tarik-cetinturk.jpg`,
   email: 'mailto:destek@takosware.com',
-  address: { '@type': 'PostalAddress', addressLocality: 'İstanbul', addressCountry: 'TR' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Edremit', addressRegion: 'Balıkesir', addressCountry: 'TR' },
   sameAs: ['https://www.linkedin.com/in/tarik-cetint%C3%BCrk/', 'https://github.com/taopato'],
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Doğu Akdeniz Üniversitesi' },
   affiliation: { '@type': 'CollegeOrUniversity', name: 'Trakya Üniversitesi' },
