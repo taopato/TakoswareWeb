@@ -5,11 +5,11 @@ export function EnglishPage() {
   return (
     <>
       <header className="site-header">
-        <a className="brand" href="/" aria-label="Takosware home page">
+        <a className="brand" href="/en/" aria-label="Takosware home page">
           <img className="takosware-mark brand-mark" src="/assets/takosware-mark-white.png" alt="" />
           <span><strong>Takosware</strong><small>Tarık Çetintürk</small></span>
         </a>
-        <a href="/" hrefLang="tr" lang="tr">Türkçe</a>
+        <a href="/?lang=tr" hrefLang="tr" lang="tr">Türkçe</a>
       </header>
       <main className="simple-page section">
         <h1>{en.heading}</h1>
@@ -34,7 +34,7 @@ export function EnglishPage() {
           </div>
         </section>
       </main>
-      <footer><p className="footer-brand">© Takosware · Tarık Çetintürk</p><a href="/" hrefLang="tr" lang="tr">Türkçe</a></footer>
+      <footer><p className="footer-brand">© Takosware · Tarık Çetintürk</p><a href="/?lang=tr" hrefLang="tr" lang="tr">Türkçe</a></footer>
     </>
   );
 }
