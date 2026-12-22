@@ -23,8 +23,34 @@ test('English page fits the screen and links back', async ({ page }) => {
   await page.goto('/en/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('.NET backend');
-  await expect(page.getByRole('link', { name: 'Türkçe' }).first()).toHaveAttribute('href', '/');
+  await expect(page.getByRole('link', { name: 'Türkçe' }).first()).toHaveAttribute('href', '/?lang=tr');
   expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBeFalsy();
+});
+
+test.describe('browser language selection', () => {
+  test.use({ locale: 'de-DE' });
+
+  test('non-Turkish visitors see English and can choose either language', async ({ page }) => {
+    await page.goto('/?utm_source=test#projects');
+    await expect(page).toHaveURL('/en/?utm_source=test#projects');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+
+    await page.getByRole('link', { name: 'Türkçe' }).first().click();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'tr');
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'tr');
+
+    await page.getByRole('link', { name: 'English' }).click();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await page.goto('/');
+    await expect(page).toHaveURL('/en/');
+  });
+});
+
+test('Turkish browser language opens the Turkish homepage', async ({ page }) => {
+  await page.goto('/');
+  await expect(page).toHaveURL('/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'tr');
 });
 
 test('crawler files are served', async ({ request }) => {

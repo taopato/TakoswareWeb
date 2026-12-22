@@ -693,7 +693,7 @@ export function App() {
 
       <footer>
         <p className="footer-brand"><TakoswareMark /> <span suppressHydrationWarning>{`© ${new Date().getFullYear()} Takosware · Tarık Çetintürk`}</span></p>
-        <a href="/en/" hrefLang="en" lang="en">English</a>
+        <a href="/en/?lang=en" hrefLang="en" lang="en">English</a>
         <a href="#top">Yukarı dön <ArrowUpRight size={15} /></a>
       </footer>
     </>
