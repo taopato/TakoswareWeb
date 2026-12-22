@@ -52,7 +52,7 @@ test('mobile navigation opens and reaches projects', async ({ page }) => {
 test('Repair Town case study and its pages are reachable', async ({ page, request }) => {
   await page.goto('/tarikcetinturk');
   await expect(page.getByRole('heading', { name: 'Repair Town' })).toBeVisible();
-  await expect(page.getByText('Bir Takosware oyunu · Tarık Çetintürk')).toBeVisible();
+  await expect(page.locator('#repair-town').getByText('Bir Takosware oyunu · Tarık Çetintürk')).toBeVisible();
   await expect(page.getByRole('link', { name: /Oyunun sayfasını aç/ })).toHaveAttribute('href', '/repairtown');
   for (const path of ['/repairtown/', '/repairtown/privacy/', '/repairtown/support/']) {
     const response = await request.get(path);
