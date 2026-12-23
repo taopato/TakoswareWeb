@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roomora: ev arkadaşı ve gezi masraf bölme uygulaması</title>
+<meta name="description" content="Kira, fatura, market ve gezi masraflarını arkadaşlarınla böl, kimin kime ne kadar borçlu olduğunu gör. Ücretsiz; iPhone ve Android'de.">
+<link rel="canonical" href="https://takosware.com/roomora/">
+<meta property="og:title" content="Kim kime borçlu? Roomora biliyor.">
+<meta property="og:description" content="Ev arkadaşları ve gezi grupları için ücretsiz masraf bölme uygulaması.">
+<meta property="og:image" content="https://takosware.com/assets/roomora-paylasim.jpg">
+<meta property="og:url" content="https://takosware.com/roomora/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6800784560">
+<link rel="icon" href="/assets/roomora-mark.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"MobileApplication","name":"Roomora","operatingSystem":"iOS, Android","applicationCategory":"FinanceApplication","inLanguage":["tr","en"],"url":"https://takosware.com/roomora/","image":"https://takosware.com/assets/roomora-mark.png","description":"Ev arkadaşları ve gezi grupları için ortak masraf bölme ve borç takip uygulaması.","offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"},"installUrl":["https://apps.apple.com/app/id6800784560","https://play.google.com/store/apps/details?id=com.taopato.roomora"],"author":{"@type":"Person","name":"Tarık Çetintürk","url":"https://takosware.com/"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Roomora ücretli mi?","acceptedAnswer":{"@type":"Answer","text":"Hayır, iPhone ve Android'de ücretsiz indirilir."}},
+{"@type":"Question","name":"Uygulama para gönderiyor mu?","acceptedAnswer":{"@type":"Answer","text":"Hayır. Roomora yalnız harcamaları ve ödemeleri kaydeder; parayı kendi bankandan gönderirsin."}},
+{"@type":"Question","name":"Herkesin uygulamayı indirmesi gerekir mi?","acceptedAnswer":{"@type":"Answer","text":"Evet. Gruba katılan herkes kendi hesabıyla girer, harcama ekler ve kendi borcunu görür."}},
+{"@type":"Question","name":"Bir harcamayı yalnız bazı kişilere bölebilir miyim?","acceptedAnswer":{"@type":"Answer","text":"Evet. Her harcamada kimlerin dahil olduğunu seçersin; fişteki ürünleri de kişilere ayrı ayrı verebilirsin."}}]}
+]}
+</script>
+<style>
+  @font-face { font-family: "Hanken Grotesk"; src: url(/assets/hanken-grotesk-500.woff2) format("woff2"); font-weight: 400 600; font-display: swap; }
+  @font-face { font-family: "Hanken Grotesk"; src: url(/assets/hanken-grotesk-800.woff2) format("woff2"); font-weight: 700 900; font-display: swap; }
+  :root { --navy: #182939; --blue: #245a88; --mid: #2d6fa8; --sky: #84c4ee; --mist: #eaf2fb; --ink: #182939; --muted: #566878; --line: #d5e0ea; --owe: #8f0a0f; --due: #1e5a26; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: "Hanken Grotesk", system-ui, sans-serif; font-weight: 500; color: var(--ink); background: #f8fafd; line-height: 1.6; }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding-inline: clamp(18px, 4vw, 36px); }
+  .top { background: var(--navy); color: #fff; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 16px; }
+  header a { text-decoration: none; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; }
+  .brand img { width: auto; height: 38px; }
+  header nav { display: flex; gap: 20px; font-size: 15px; color: #c9dcec; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .95fr); gap: clamp(28px, 5vw, 64px); align-items: end; padding-top: clamp(28px, 5vw, 60px); }
+  .hero-copy { padding-bottom: clamp(36px, 6vw, 76px); align-self: center; }
+  h1 { margin: 0 0 18px; font-weight: 800; font-size: clamp(38px, 5.2vw, 62px); line-height: 1.04; letter-spacing: -.03em; }
+  h1 span { display: block; color: var(--sky); }
+  .lead { margin: 0 0 26px; max-width: 33em; font-size: clamp(17px, 2vw, 20px); color: #d3e2ee; }
+  .stores { display: flex; flex-wrap: wrap; gap: 12px; }
+  .store { display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px; border-radius: 12px; background: #fff; color: var(--navy); font-weight: 800; text-decoration: none; }
+  .store:hover { background: var(--mist); }
+  .note { margin: 14px 0 0; font-size: 14px; color: #a9c0d2; }
+  .shots { display: flex; justify-content: center; align-items: flex-start; aspect-ratio: 1 / .72; overflow: hidden; }
+  .shots img { width: 58%; height: auto; border-radius: 26px 26px 0 0; border: 7px solid #0c1620; border-bottom: 0; background: #fff; }
+  .shots img:first-child { z-index: 1; margin-right: -34px; }
+  .shots img:last-child { margin-top: 44px; }
+  .shots img:last-child { width: 50%; }
+  section { padding-block: clamp(44px, 7vw, 84px); }
+  h2 { margin: 0 0 14px; font-weight: 800; font-size: clamp(27px, 3.8vw, 40px); line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
+  h3 { margin: 0 0 4px; font-weight: 800; font-size: 19px; }
+  .sub { margin: 0 0 26px; max-width: 38em; color: var(--muted); font-size: 17px; }
+  .calc { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+  .calc form { padding: clamp(18px, 3vw, 30px); }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 8.5em) 40px; gap: 10px; margin-bottom: 10px; }
+  .row.head { margin-bottom: 4px; color: var(--muted); font-size: 14px; }
+  input { width: 100%; min-height: 48px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: #f8fafd; color: var(--ink); font: inherit; font-size: 16px; }
+  input[inputmode] { text-align: right; font-variant-numeric: tabular-nums; }
+  button { font: inherit; cursor: pointer; }
+  .del { border: 0; background: none; color: var(--muted); font-size: 22px; border-radius: 10px; }
+  .del:hover { background: var(--mist); }
+  .add { min-height: 46px; padding: 0 16px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--blue); font-weight: 700; }
+  .add:hover { background: var(--mist); }
+  .result { padding: clamp(18px, 3vw, 30px); background: var(--blue); color: #fff; }
+  .result p { margin: 0; color: #cfe1f0; }
+  .share { margin: 2px 0 20px !important; font-weight: 800; font-size: 34px; color: #fff !important; font-variant-numeric: tabular-nums; }
+  .result ul { list-style: none; margin: 10px 0 0; padding: 0; }
+  .result li { display: flex; justify-content: space-between; gap: 14px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.22); }
+  .result li span { min-width: 0; overflow-wrap: anywhere; }
+  .result li strong { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .uses { border-top: 1px solid var(--line); background: #fff; }
+  .use { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: clamp(24px, 5vw, 72px); align-items: center; }
+  .use + .use { margin-top: clamp(40px, 6vw, 72px); }
+  .use.flip { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); }
+  .use.flip img { order: -1; }
+  .use img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 22px; }
+  dl { margin: 0; }
+  dt { font-weight: 800; font-size: 18px; }
+  dd { margin: 2px 0 18px; color: var(--muted); }
+  details { border-top: 1px solid var(--line); }
+  details:last-child { border-bottom: 1px solid var(--line); }
+  summary { padding: 16px 0; font-weight: 800; font-size: 18px; cursor: pointer; }
+  details p { margin: 0 0 18px; max-width: 42em; color: var(--muted); }
+  .end { background: var(--mist); }
+  .end-grid { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; }
+  .end .store { background: var(--navy); color: #fff; }
+  .end .store:hover { background: var(--blue); }
+  .qrs { display: flex; gap: 20px; text-align: center; font-size: 14px; color: var(--muted); }
+  .qrs img { display: block; width: 124px; height: 124px; padding: 8px; margin-bottom: 4px; background: #fff; border-radius: 12px; }
+  footer { background: var(--navy); color: #c9dcec; font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; padding-block: 26px; }
+  @media (max-width: 800px) {
+    .hero, .calc, .use, .use.flip { grid-template-columns: minmax(0, 1fr); }
+    .hero-copy { padding-bottom: 8px; }
+    .use img, .use.flip img { order: 0; max-width: 290px; margin-inline: auto; }
+    .shots { max-width: 480px; margin-inline: auto; }
+    header nav a:not(:last-child) { display: none; }
+    .qrs { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="top">
+  <header class="wrap">
+    <a class="brand" href="/roomora/"><img src="/assets/roomora-mark-white.png" alt="">Roomora</a>
+    <nav aria-label="Sayfa menüsü">
+      <a href="#hesapla">Hesapla</a>
+      <a href="#ozellikler">Özellikler</a>
+      <a href="#indir">İndir</a>
+    </nav>
+  </header>
+  <div class="hero wrap">
+    <div class="hero-copy">
+      <h1>Kim kime borçlu?<span>Roomora biliyor.</span></h1>
+      <p class="lead">Kirayı, faturayı, market fişini ya da tatil masrafını gir. Roomora herkesin payını hesaplasın, borçlar kendiliğinden ortaya çıksın.</p>
+      <div class="stores">
+        <a class="store" href="https://apps.apple.com/app/id6800784560">App Store'dan indir</a>
+        <a class="store" href="https://play.google.com/store/apps/details?id=com.taopato.roomora">Google Play'den indir</a>
+      </div>
+      <p class="note">Ücretsiz. Türkçe ve İngilizce.</p>
+    </div>
+    <div class="shots">
+      <img src="/assets/roomora-ekran-ev.webp" alt="Roomora ana sayfası: toplam bakiye, alacak ve borç" width="534" height="750">
+      <img src="/assets/roomora-ekran-borc.webp" alt="Roomora borç ve alacak özeti: kişi kişi durum" width="534" height="750">
+    </div>
+  </div>
+</div>
+
+<main>
+  <section id="hesapla">
+    <div class="wrap">
+      <h2>Masrafı hemen böl</h2>
+      <p class="sub">Herkesin ödediği tutarı yaz; kimin kime ne kadar vereceğini tek seferde gösterelim. Kayıt gerekmez, yazdıkların bu sayfadan çıkmaz.</p>
+      <div class="calc">
+        <form id="hesap" autocomplete="off">
+          <div class="row head" aria-hidden="true"><span>Kişi</span><span>Ödediği (TL)</span></div>
+          <div id="kisiler"></div>
+          <button class="add" type="button" id="ekle">Kişi ekle</button>
+        </form>
+        <div class="result" aria-live="polite">
+          <p>Kişi başı</p>
+          <p class="share" id="pay"></p>
+          <p id="durum"></p>
+          <ul id="odemeler"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="uses" id="ozellikler">
+    <div class="wrap">
+      <div class="use">
+        <div>
+          <h2>Evde: kira, fatura, market</h2>
+          <p class="sub">Her ay aynı hesabı baştan yapma. Harcamayı kim ödediyse girer, herkes kendi payını görür.</p>
+          <dl>
+            <dt>Yalnız ilgili kişilere böl</dt><dd>Kahveyi içmeyen kahveye ortak olmaz. Her harcamada kimlerin dahil olduğunu sen seçersin.</dd>
+            <dt>Fişi okut</dt><dd>Market fişinin fotoğrafını çek, ürünleri kişilere ayrı ayrı ver.</dd>
+            <dt>Ödemeyi bildir</dt><dd>Borcunu gönderdiğinde bildir; karşı taraf onaylayınca bakiye güncellenir. Bir kısmını ödemek de olur.</dd>
+          </dl>
+        </div>
+        <img src="/assets/roomora-ekran-fatura.webp" alt="Roomora faturalar ekranı: elektrik, su ve internet" width="534" height="750" loading="lazy">
+      </div>
+      <div class="use flip">
+        <div>
+          <h2>Gezide: otel, benzin, yemek</h2>
+          <p class="sub">Tatil için ayrı bir grup aç, ev hesabına karışmasın. Dönüşte kimin kime ne vereceği hazır olsun.</p>
+          <dl>
+            <dt>Arkadaşlarını davet et</dt><dd>Gruba katılan herkes harcama ekler; hesap tek kişinin üstünde kalmaz.</dd>
+            <dt>Notlar ve alışveriş listesi</dt><dd>Alınacakları ortak listeye yazın, alan işaretlesin.</dd>
+          </dl>
+        </div>
+        <img src="/assets/roomora-ekran-gezi.webp" alt="Roomora gezi giderleri: Kapadokya gezisi harcama listesi" width="534" height="750" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Sık sorulanlar</h2>
+      <details><summary>Roomora ücretli mi?</summary><p>Hayır, iPhone ve Android'de ücretsiz indirilir.</p></details>
+      <details><summary>Uygulama para gönderiyor mu?</summary><p>Hayır. Roomora yalnız harcamaları ve ödemeleri kaydeder; parayı kendi bankandan gönderirsin.</p></details>
+      <details><summary>Herkesin uygulamayı indirmesi gerekir mi?</summary><p>Evet. Gruba katılan herkes kendi hesabıyla girer, harcama ekler ve kendi borcunu görür.</p></details>
+      <details><summary>Bir harcamayı yalnız bazı kişilere bölebilir miyim?</summary><p>Evet. Her harcamada kimlerin dahil olduğunu seçersin; fişteki ürünleri de kişilere ayrı ayrı verebilirsin.</p></details>
+    </div>
+  </section>
+
+  <section class="end" id="indir">
+    <div class="wrap end-grid">
+      <div>
+        <h2>Bir sonraki harcamayı buraya yaz</h2>
+        <p class="sub">Grubunu kur, arkadaşlarını davet et.</p>
+        <div class="stores">
+          <a class="store" href="https://apps.apple.com/app/id6800784560">App Store'dan indir</a>
+          <a class="store" href="https://play.google.com/store/apps/details?id=com.taopato.roomora">Google Play'den indir</a>
+        </div>
+      </div>
+      <div class="qrs">
+        <div><img src="/assets/roomora-ios-qr.png" alt="App Store bağlantısının QR kodu" width="124" height="124" loading="lazy">iPhone</div>
+        <div><img src="/assets/roomora-android-qr.png" alt="Google Play bağlantısının QR kodu" width="124" height="124" loading="lazy">Android</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 <a href="/">Takosware</a> · Tarık Çetintürk</span>
+    <span><a href="https://api-roomora.takosware.com/support.html">Destek</a> · <a href="https://api-roomora.takosware.com/privacy.html">Gizlilik</a> · <a href="mailto:destek@takosware.com">destek@takosware.com</a></span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const list = document.getElementById('kisiler');
+  const money = (kurus) => (kurus / 100).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
+  // "1.250,50", "1250.5" ve "1250" yazımlarını kuruşa çevirir
+  const toKurus = (text) => {
+    let value = text.replace(/[^\d.,]/g, '');
+    if (value.includes(',')) value = value.replace(/\./g, '').replace(',', '.');
+    else if (/^\d{1,3}(\.\d{3})+$/.test(value)) value = value.replace(/\./g, '');
+    return Math.round((parseFloat(value) || 0) * 100);
+  };
+  const settle = (paid) => {
+    const total = paid.reduce((sum, value) => sum + value, 0);
+    const base = Math.floor(total / paid.length);
+    let extra = total - base * paid.length;
+    const balance = paid.map((value, index) => ({ index, left: value - base - (extra-- > 0 ? 1 : 0) }));
+    const moves = [];
+    for (;;) {
+      balance.sort((a, b) => a.left - b.left);
+      const from = balance[0], to = balance[balance.length - 1];
+      const amount = Math.min(-from.left, to.left);
+      if (amount <= 0) return { share: base, moves };
+      from.left += amount; to.left -= amount;
+      if (amount > 1) moves.push({ from: from.index, to: to.index, amount });
+    }
+  };
+  const update = () => {
+    const rows = [...list.children];
+    const names = rows.map((row, index) => row.querySelector('.ad').value.trim() || (index + 1) + '. kişi');
+    const paid = rows.map((row) => toKurus(row.querySelector('.tutar').value));
+    const { share, moves } = settle(paid);
+    document.getElementById('pay').textContent = money(share);
+    document.getElementById('durum').textContent = moves.length ? 'Yapılacak ödemeler' : paid.some(Boolean) ? 'Hesaplar eşit, kimsenin borcu yok.' : 'Tutarları yazınca sonuç burada çıkar.';
+    document.getElementById('odemeler').replaceChildren(...moves.map((move) => {
+      const item = document.createElement('li'), who = document.createElement('span'), amount = document.createElement('strong');
+      who.textContent = names[move.from] + ' → ' + names[move.to];
+      amount.textContent = money(move.amount);
+      item.append(who, amount);
+      return item;
+    }));
+    rows.forEach((row) => { row.querySelector('.del').hidden = rows.length <= 2; });
+  };
+  const add = (name = '', amount = '') => {
+    const row = document.createElement('div');
+    row.className = 'row';
+    row.innerHTML = '<input class="ad" maxlength="24" placeholder="Ad" aria-label="Kişinin adı"><input class="tutar" inputmode="decimal" maxlength="12" placeholder="0" aria-label="Ödediği tutar"><button class="del" type="button" aria-label="Kişiyi çıkar">×</button>';
+    row.querySelector('.ad').value = name;
+    row.querySelector('.tutar').value = amount;
+    row.querySelector('.del').onclick = () => { row.remove(); update(); };
+    list.append(row);
+    return row;
+  };
+  document.getElementById('ekle').onclick = () => { const row = add(); update(); row.querySelector('.ad').focus(); };
+  document.getElementById('hesap').addEventListener('input', update);
+  document.getElementById('hesap').addEventListener('submit', (event) => event.preventDefault());
+  add('Deniz', '1.200'); add('Ece', '450'); add('Mert', '150');
+  update();
+})();
+</script>
+</body>
+</html>

@@ -58,3 +58,19 @@ test('crawler files are served', async ({ request }) => {
   expect(await (await request.get('/sitemap.xml')).text()).toContain('<urlset');
   expect(await (await request.get('/llms.txt')).text()).toContain('# Takosware');
 });
+
+test('Roomora page fits the screen and splits a bill', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto('/roomora/');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Kim kime borçlu?');
+  await expect(page.locator('#pay')).toHaveText('600,00 TL');
+  await expect(page.locator('#odemeler li')).toHaveText(['Mert → Deniz450,00 TL', 'Ece → Deniz150,00 TL']);
+  await page.locator('.tutar').first().fill('100');
+  await page.locator('.tutar').nth(1).fill('0');
+  await page.locator('.tutar').nth(2).fill('0');
+  await expect(page.locator('#pay')).toHaveText('33,33 TL');
+  await expect(page.locator('#odemeler li')).toHaveCount(2);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBeFalsy();
+  expect(errors).toEqual([]);
+});

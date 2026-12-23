@@ -51,7 +51,7 @@ export const en = {
   ],
   projects: [
     ['Makasio', 'https://makasio.com', 'Booking app for barbers and hair salons. .NET 10, SQL Server, Redis, Next.js, Expo. Live on the web.'],
-    ['Roomora', 'https://apps.apple.com/app/id6800784560', 'Shared expense app for homes and trips. React Native, .NET, SQL Server. Live on the App Store and Google Play.'],
+    ['Roomora', '/roomora/', 'Shared expense app for homes and trips. React Native, .NET, SQL Server. Live on the App Store and Google Play.'],
     ['Repair Town', '/repairtown/', 'Mobile business game built with Unity 6 and C#. In TestFlight.'],
     ['BuiltWhys', 'https://www.youtube.com/channel/UC_owbRSmCX1dtpXXN5VX3MQ', 'Automated video production system. Python, FastAPI, Claude API, FFmpeg.'],
   ],
