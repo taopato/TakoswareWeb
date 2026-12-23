@@ -13,5 +13,5 @@ Contact: destek@takosware.com
 ## Products
 
 - [Makasio](https://makasio.com): booking app for barbers and hair salons
-- [Roomora](https://apps.apple.com/app/id6800784560): shared expense app for homes and trips
+- [Roomora](https://takosware.com/roomora/): shared expense app for homes and trips
 - [Repair Town](https://takosware.com/repairtown/): mobile business game

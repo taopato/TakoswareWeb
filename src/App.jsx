@@ -233,6 +233,9 @@ function RoomoraCaseStudy() {
           <a href={roomoraLinks.ios} target="_blank" rel="noreferrer"><img src="/assets/roomora-ios-qr.png" alt="Roomora App Store bağlantısının QR kodu" loading="lazy" /><span>iPhone</span></a>
           <a href={roomoraLinks.android} target="_blank" rel="noreferrer"><img src="/assets/roomora-android-qr.png" alt="Roomora Google Play bağlantısının QR kodu" loading="lazy" /><span>Android</span></a>
         </div>
+        <a className="text-link" href="/roomora/">
+          Roomora sayfasını aç <ArrowUpRight size={17} />
+        </a>
         <a className="text-link" href="https://github.com/taopato/RoomoraMobile" target="_blank" rel="noreferrer">
           Kaynak kodu incele <ArrowUpRight size={17} />
         </a>
