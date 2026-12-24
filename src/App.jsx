@@ -22,6 +22,7 @@ import {
   Workflow,
   X,
 } from 'lucide-react';
+import { LanguageSwitch } from './LanguageSwitch.jsx';
 import { answers, services } from './seo.js';
 
 const profileLinks = {
@@ -124,6 +125,7 @@ function Header() {
         <a href="#projeler" onClick={closeMenu}>Projeler</a>
         <a href="#iletisim" onClick={closeMenu}>İletişim</a>
       </nav>
+      <LanguageSwitch current="tr" />
     </header>
   );
 }

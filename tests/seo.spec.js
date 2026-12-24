@@ -24,6 +24,7 @@ test('English page fits the screen and links back', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('.NET backend');
   await expect(page.getByRole('link', { name: 'Türkçe' }).first()).toHaveAttribute('href', '/?lang=tr');
+  await expect(page.getByRole('link', { name: 'CV (PDF)' })).toHaveAttribute('href', /tarik-cetinturk-cv-en\.pdf/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBeFalsy();
 });
 
@@ -40,7 +41,8 @@ test.describe('browser language selection', () => {
     await page.goto('/');
     await expect(page.locator('html')).toHaveAttribute('lang', 'tr');
 
-    await page.getByRole('link', { name: 'English' }).click();
+    await expect(page.locator('.site-header').getByRole('link', { name: 'Türkçe' })).toHaveAttribute('aria-current', 'true');
+    await page.locator('.site-header').getByRole('link', { name: 'English' }).click();
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await page.goto('/');
     await expect(page).toHaveURL('/en/');
