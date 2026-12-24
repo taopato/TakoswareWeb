@@ -72,7 +72,7 @@ export const tr = {
     trakya: {
       date: 'Devam ediyor',
       title: 'Trakya Üniversitesi',
-      subtitle: 'Bilişim Sistemleri ve Yönetimi',
+      subtitle: 'Bilişim Sistemleri ve Teknolojileri',
       text: "Geçirdiğim trafik kazasının ardından üçüncü sınıfta yatay geçiş yaparak eğitimime Trakya Üniversitesi'nde devam ettim. Bu değişim, yazılım çalışmalarımı bırakmak yerine daha disiplinli ve ürün odaklı sürdürdüğüm yeni bir dönem oldu.",
     },
     emu: {
@@ -83,7 +83,7 @@ export const tr = {
     },
     community: {
       date: 'Topluluk',
-      title: 'Trakya Üniversitesi TÜBİTAK Topluluğu',
+      title: 'Trakya Üniversitesi TÜBİT Topluluğu',
       text: 'Yönetim ekibinde görev alıyor, ekip projelerinin teknik ve organizasyonel süreçlerine katkı sağlıyorum.',
     },
   },
