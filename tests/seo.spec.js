@@ -9,12 +9,12 @@ test('content is readable without JavaScript', async ({ request }) => {
   expect(schema['@graph'].map((item) => item['@type'])).toContain('Person');
 });
 
-test('hydration has no errors', async ({ page }) => {
+for (const [path, heading] of [['/', 'Kısa cevaplar'], ['/en/', 'Short answers']]) test(`hydration has no errors on ${path}`, async ({ page }) => {
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
-  await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'Kısa cevaplar' })).toBeVisible();
+  await page.goto(path);
+  await expect(page.getByRole('heading', { name: heading })).toBeVisible();
   await page.waitForLoadState('load');
   expect(errors).toEqual([]);
 });
@@ -22,9 +22,13 @@ test('hydration has no errors', async ({ page }) => {
 test('English page fits the screen and links back', async ({ page }) => {
   await page.goto('/en/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('.NET backend');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Tarık Çetintürk');
+  await expect(page.getByText('.NET Backend and Mobile App Developer', { exact: true })).toBeVisible();
+  for (const name of ['Makasio', 'Roomora', 'Repair Town', 'Dragon Kebab', 'Gezzenti', 'BuiltWhys Shorts Factory', 'Trakya University', 'Short answers']) {
+    await expect(page.getByRole('heading', { name, exact: true })).toBeVisible();
+  }
   await expect(page.getByRole('link', { name: 'Türkçe' }).first()).toHaveAttribute('href', '/?lang=tr');
-  await expect(page.getByRole('link', { name: 'CV (PDF)' })).toHaveAttribute('href', /tarik-cetinturk-cv-en\.pdf/);
+  await expect(page.getByRole('link', { name: 'Download CV' })).toHaveAttribute('href', /tarik-cetinturk-cv-en\.pdf/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBeFalsy();
 });
 
