@@ -28,7 +28,7 @@ const profileLinks = {
   linkedin: 'https://www.linkedin.com/in/tarik-cetint%C3%BCrk/',
   github: 'https://github.com/taopato',
   mail: 'mailto:destek@takosware.com',
-  cv: '/cv/tarik-cetinturk-cv.pdf?v=3',
+  cv: '/cv/tarik-cetinturk-cv.pdf?v=4',
 };
 
 const roomoraLinks = {

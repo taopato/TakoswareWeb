@@ -30,7 +30,7 @@ export function EnglishPage() {
           <h2>Contact</h2>
           <div className="service-grid">
             <article><h3>Email</h3><p><a href="mailto:destek@takosware.com">destek@takosware.com</a></p></article>
-            <article><h3>Profiles</h3><p><a href="https://www.linkedin.com/in/tarik-cetint%C3%BCrk/">LinkedIn</a> · <a href="https://github.com/taopato">GitHub</a> · <a href="/cv/tarik-cetinturk-cv.pdf?v=3">CV (PDF)</a></p></article>
+            <article><h3>Profiles</h3><p><a href="https://www.linkedin.com/in/tarik-cetint%C3%BCrk/">LinkedIn</a> · <a href="https://github.com/taopato">GitHub</a> · <a href="/cv/tarik-cetinturk-cv.pdf?v=4">CV (PDF)</a></p></article>
           </div>
         </section>
       </main>
