@@ -7,7 +7,7 @@ Contact: destek@takosware.com
 ## Pages
 
 - [Portfolio (Turkish)](https://takosware.com/): experience, services and case studies
-- [Profile (English)](https://takosware.com/en/): services, products and contact
+- [Portfolio (English)](https://takosware.com/en/): experience, services and case studies
 - [CV (PDF)](https://takosware.com/cv/tarik-cetinturk-cv.pdf)
 - [CV in English (PDF)](https://takosware.com/cv/tarik-cetinturk-cv-en.pdf)
 

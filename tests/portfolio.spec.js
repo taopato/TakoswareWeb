@@ -21,8 +21,8 @@ test('portfolio renders key content without horizontal overflow', async ({ page 
   expect(overflow).toBeFalsy();
 });
 
-test('all portfolio images load successfully', async ({ page }) => {
-  await page.goto('/tarikcetinturk');
+for (const path of ['/tarikcetinturk', '/en/']) test(`all portfolio images load successfully on ${path}`, async ({ page }) => {
+  await page.goto(path);
   const images = page.locator('img:visible');
 
   for (let index = 0; index < await images.count(); index += 1) {
@@ -47,6 +47,15 @@ test('mobile navigation opens and reaches projects', async ({ page }) => {
   await page.getByRole('link', { name: 'Projeler', exact: true }).click();
   await expect(page.locator('#projeler')).toBeInViewport();
   await expect(page.getByRole('button', { name: 'Menüyü aç' })).toBeVisible();
+});
+
+test('English mobile navigation reaches projects', async ({ page }) => {
+  test.skip((page.viewportSize()?.width || 0) > 640, 'Mobil menü yalnızca dar görünümde gösterilir.');
+  await page.goto('/en/');
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await page.getByRole('navigation', { name: 'Main menu' }).getByRole('link', { name: 'Projects' }).click();
+  await expect(page.locator('#projects')).toBeInViewport();
+  await expect(page.getByRole('button', { name: 'Open menu' })).toBeVisible();
 });
 
 test('Repair Town case study and its pages are reachable', async ({ page, request }) => {

@@ -41,20 +41,6 @@ export const answers = [
 export const en = {
   title: 'Tarık Çetintürk | .NET Backend & Mobile App Developer in Turkey',
   description: 'Mid-level .NET backend and React Native developer in Edremit, Balıkesir, Turkey. Founder of Takosware; builder of Makasio, Roomora and Repair Town.',
-  heading: 'Tarık Çetintürk, .NET backend and mobile app developer in Edremit, Turkey',
-  lead: 'I am a mid-level backend developer working with C#, .NET and SQL Server, and the founder of Takosware. From 2024 to 2026 I worked on the backend of Kamyoon, a transport management platform. I also design, build and run my own products, from the database to the app stores.',
-  services: [
-    ['.NET backend and APIs', 'ASP.NET Core REST APIs, multi-tenant SaaS, SQL Server and PostgreSQL data models, JWT authorization, background jobs, Docker deployment.'],
-    ['Mobile apps', 'iPhone and Android apps from one React Native and Expo codebase, including the API and store releases.'],
-    ['Web systems for businesses', 'Next.js dashboards for bookings, calendars, customers and daily cash tracking.'],
-    ['AI automation', 'Python, FastAPI and large language models for multi-step workflows with checks and human approval.'],
-  ],
-  projects: [
-    ['Makasio', 'https://makasio.com', 'Booking app for barbers and hair salons. .NET 10, SQL Server, Redis, Next.js, Expo. Live on the web.'],
-    ['Roomora', '/roomora/', 'Shared expense app for homes and trips. React Native, .NET, SQL Server. Live on the App Store and Google Play.'],
-    ['Repair Town', '/repairtown/', 'Mobile business game built with Unity 6 and C#. In TestFlight.'],
-    ['BuiltWhys', 'https://www.youtube.com/channel/UC_owbRSmCX1dtpXXN5VX3MQ', 'Automated video production system. Python, FastAPI, Claude API, FFmpeg.'],
-  ],
 };
 
 const person = {

@@ -308,6 +308,7 @@ h1, h2, h3, p, figure { margin-top: 0; }
 .tag-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0; }
 .tag-list span { padding: 7px 10px; color: #d7e4ec; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.15); border-radius: 4px; font-size: 12px; font-weight: 700; }
 .text-link { display: inline-flex; align-items: center; gap: 8px; color: var(--aqua); font-weight: 800; text-decoration: none; }
+.roomora-case .text-link { margin: 0 26px 12px 0; }
 .text-link:hover { text-decoration: underline; }
 
 .roomora-store-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0; }
@@ -410,6 +411,7 @@ footer a { display: inline-flex; align-items: center; gap: 6px; text-decoration:
   .gezenti-media { max-width: 860px; }
   .builtwhys-media { max-width: 860px; }
   .builtwhys-reel { grid-template-columns: 1fr; max-width: 860px; }
+  .contact { grid-template-columns: minmax(0, 1fr); gap: 48px; }
 }
 
 @media (max-width: 760px) {
