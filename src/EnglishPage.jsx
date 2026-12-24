@@ -1,4 +1,5 @@
 import React from 'react';
+import { LanguageSwitch } from './LanguageSwitch.jsx';
 import { en } from './seo.js';
 
 export function EnglishPage() {
@@ -9,7 +10,7 @@ export function EnglishPage() {
           <img className="takosware-mark brand-mark" src="/assets/takosware-mark-white.png" alt="" />
           <span><strong>Takosware</strong><small>Tarık Çetintürk</small></span>
         </a>
-        <a href="/?lang=tr" hrefLang="tr" lang="tr">Türkçe</a>
+        <LanguageSwitch current="en" />
       </header>
       <main className="simple-page section">
         <h1>{en.heading}</h1>
@@ -30,7 +31,7 @@ export function EnglishPage() {
           <h2>Contact</h2>
           <div className="service-grid">
             <article><h3>Email</h3><p><a href="mailto:destek@takosware.com">destek@takosware.com</a></p></article>
-            <article><h3>Profiles</h3><p><a href="https://www.linkedin.com/in/tarik-cetint%C3%BCrk/">LinkedIn</a> · <a href="https://github.com/taopato">GitHub</a> · <a href="/cv/tarik-cetinturk-cv.pdf?v=4">CV (PDF)</a></p></article>
+            <article><h3>Profiles</h3><p><a href="https://www.linkedin.com/in/tarik-cetint%C3%BCrk/">LinkedIn</a> · <a href="https://github.com/taopato">GitHub</a> · <a href="/cv/tarik-cetinturk-cv-en.pdf?v=1">CV (PDF)</a></p></article>
           </div>
         </section>
       </main>

@@ -58,7 +58,12 @@ h1, h2, h3, p, figure { margin-top: 0; }
 .project-credit .takosware-mark { width: 40px; height: 40px; }
 .footer-brand .takosware-mark { width: 42px; height: 42px; }
 
-.site-nav { display: flex; align-items: center; gap: 34px; }
+.site-nav { display: flex; align-items: center; gap: 34px; margin-left: auto; }
+.language-switch { display: flex; margin-left: 34px; border: 1px solid rgba(255,255,255,.24); border-radius: 6px; overflow: hidden; }
+.language-switch a { min-width: 42px; min-height: 36px; display: grid; place-items: center; color: #d6e0e8; font-size: 13px; font-weight: 700; text-decoration: none; }
+.language-switch a:hover { color: #fff; background: rgba(255,255,255,.1); }
+.language-switch a:focus-visible { outline-offset: -3px; }
+.language-switch a[aria-current] { color: #0d1d2e; background: #fff; }
 .site-nav a {
   color: #d6e0e8;
   font-size: 14px;
@@ -410,7 +415,9 @@ footer a { display: inline-flex; align-items: center; gap: 6px; text-decoration:
 @media (max-width: 760px) {
   html { scroll-padding-top: 68px; }
   .site-header { height: 66px; padding: 0 18px; }
-  .menu-button { display: grid; }
+  .menu-button { order: 2; display: grid; margin-left: 10px; }
+  .language-switch { margin-left: auto; }
+  .language-switch a { min-width: 40px; min-height: 42px; }
   .site-nav {
     position: absolute;
     top: 100%;
@@ -482,6 +489,11 @@ footer a { display: inline-flex; align-items: center; gap: 6px; text-decoration:
   .section-heading h2, .contact h2 { font-size: 36px; }
   .journey-entry { padding-left: 24px; }
   .phone-shot { flex-basis: min(58%, 200px); }
+}
+
+@media (max-width: 350px) {
+  .brand { gap: 8px; }
+  .brand-mark { width: 44px; height: 44px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
