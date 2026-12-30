@@ -1,6 +1,6 @@
 # Takosware Web
 
-Tarık Çetintürk'ün portföyü ve Takosware ürün sayfaları. Portföy, .NET backend deneyiminin yanında Roomora, Gezzenti, BuiltWhys Shorts Factory ve Repair Town çalışmalarını gösterir.
+Tarık Çetintürk'ün portföyü ve Takosware ürün sayfaları. Portföy, .NET backend deneyiminin yanında Makasio, Roomora, Repair Town, Ejderha Kebapçısı, Gezzenti ve BuiltWhys çalışmalarını gösterir. Site Türkçe ve İngilizce.
 
 [Portföy](https://takosware.com/tarikcetinturk) · [Repair Town](https://takosware.com/repairtown/)
 
@@ -16,6 +16,13 @@ flowchart LR
 ```
 
 [`src/main.jsx`](src/main.jsx) portföyü, [`public/repairtown/`](public/repairtown/) oyunun tanıtım, destek ve gizlilik sayfalarını içerir. Nginx ayrıca mobil uygulamanın sürüm kontrolü için [`/roomora-version.json`](public/roomora-version.json) dosyasını önbelleğe alınmadan sunar.
+
+| Parça | Kullanılanlar |
+| --- | --- |
+| Arayüz | React 19, Vite 7, lucide-react |
+| İçerik | [`src/content/tr.js`](src/content/tr.js) ve [`src/content/en.js`](src/content/en.js) |
+| Test | Playwright, masaüstü ve mobil görünüm |
+| Yayın | Docker, Nginx, Caddy |
 
 ## Yerel geliştirme
 
